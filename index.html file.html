@@ -1,0 +1,1673 @@
+    <h3>💡 Our Solution — LocalLink</h3>
+    <p>
+      <strong>LocalLink</strong> is a student-developed digital platform that connects local
+      artisans, farmers, and micro-entrepreneurs directly to buyers in their area. It promotes local trade,
+      transparency, and pride in Indian-made products.
+    </p>
+
+    <ul>
+      <li>Interactive map to locate nearby artisans and farmers.</li>
+      <li>Digital store pages for each producer with product catalogs.</li>
+      <li>QR-code IDs for authentic 
+local producers.</li>
+      <li>Supports multiple Indian languages for inclusivity.</li>
+      <li>Secure payment and delivery tracking system (prototype model).</li>
+    </ul>
+
+    <h3>🎯 Objectives</h3>
+    <ul>
+      <li>Empower local producers through technology.</li>
+      <li>Encourage citizens to “Buy Local, Support Local.”</li>
+      <li>Revive traditional and regional crafts.</li>
+      <li>Foster entrepreneurship among youth.</li>
+    </ul>
+
+    <div class="impact">
+      <h3>🌱 Social Impact</h3>
+      <p>
+        LocalLink strengthens rural economies, preserves cultural heritage,
+        and reduces unemployment by promoting local trade. It embodies the spirit of
+        <em>Vocal for Local</em> and contributes to India’s vision of a self-reliant and developed nation by 2047.
+      </p>
+    </div>
+
+    <div class="team">
+      <h3>👩‍💻 Team Details</h3>
+      <ul>
+        <li>Students: Grades 6–12 (3–5 members)</li>
+        <li>Roles: App Design, Research, Community Outreach, Marketing</li>
+        <li>Teacher Mentor: Registered through official Buildathon portal</li>
+      </ul>
+    </div>
+
+    <a href="#" class="btn">Explore Prototype</a>
+  </div>
+
+  <footer>
+    © 2025 LocalLink | Viksit Bharat Buildathon | Ministry of Education × Atal Innovation Mission × NITI Aayog
+  </footer>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LocalLink — Digital Platform for Local Artisans and Farmers</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f6f9fc;
+      margin: 0;
+      color: #222;
+    }
+    header {
+      background: linear-gradient(90deg, #ff9933, #ffffff, #138808);
+      text-align: center;
+      padding: 25px 10px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+    header h2 {
+      margin: 8px 0;
+      font-size: 1.2rem;
+      color: #333;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      background: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      padding: 30px;
+      border-radius: 12px;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    h3 {
+      color: #138808;
+      border-left: 5px solid #ff9933;
+      padding-left: 10px;
+    }
+    p, ul {
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+    ul {
+      list-style-type: "🌾 ";
+      margin-left: 25px;
+    }
+    .search-box {
+      margin: 20px 0;
+      text-align: center;
+    }
+    .search-box input {
+      width: 60%;
+      padding: 10px;
+      border: 2px solid #138808;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .search-box button {
+      padding: 10px 20px;
+      background: #ff9933;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .search-box button:hover {
+      background: #e68a00;
+    }
+    .map {
+      background: #f1f9f1;
+      border: 2px solid #cde6cd;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    .map h4 {
+      margin-top: 0;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      padding: 15px;
+      margin: 15px 0;
+      transition: 0.3s;
+    }
+    .card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    }
+    .card h5 {
+      margin: 0;
+      color: #138808;
+    }
+    .lang-select {
+      margin-top: 20px;
+      text-align: center;
+    }
+    .lang-select select {
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    footer {
+      background: #138808;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🇮🇳 LocalLink</h1>
+    <h2>Digital Platform for Local Artisans and Farmers</h2>
+    <p><strong>Theme:</strong> Vocal for Local — Viksit Bharat Buildathon 2025</p>
+  </header>
+
+  <div class="container">
+    <h3>🔍 Find Local Producers</h3>
+    <p>Use the search below to discover nearby artisans and farmers in your district.</p>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search for 'weaver', 'farmer', 'potter'..." onkeyup="filterCards()">
+      <button onclick="filterCards()">Search</button>
+    </div>
+
+    <div class="map">
+      <h4>🗺️ Nearby Listings</h4>
+
+      <div class="card" data-name="Weaver">
+        <h5>🧵 m saicharan — Handloom Weaver (mahabubnagr)</h5>
+        <p>Traditional silk sarees and cotton fabrics crafted by hand.</p>
+      </div>
+
+      <div class="card" data-name="Farmer">
+        <h5>🌾 Kavita — Organic Farmer (east godavari)</h5>
+        <p>Fresh organic vegetables, millets, and natural fertilizers.</p>
+      </div>
+
+      <div class="card" data-name="Potter">
+        <h5>🏺 dhanu — Village Potter (nagarkurnool)</h5>
+        <p>Eco-friendly clay pots and handmade kitchenware.</p>
+      </div>
+
+      <div class="card" data-name="Honey">
+        <h5>🍯 uday — Beekeeper (wanaparthy)</h5>
+        <p>Pure organic honey and beeswax products from local farms.</p>
+      </div>
+    </div>
+
+    <h3>💡 About LocalLink</h3>
+    <p>
+      LocalLink empowers artisans and farmers by connecting them directly with customers nearby.
+      It supports local trade, fair pricing, and helps preserve India's traditional crafts and agriculture.
+    </p>
+
+    <ul>
+      <li>Interactive map-based listing of producers</li>
+      <li>QR-code IDs for verified sellers</li>
+      <li>Multi-language support for inclusivity</li>
+      <li>Digital payments and order tracking prototype</li>
+    </ul>
+
+    <div class="lang-select">
+      <h3>🌐 Language</h3>
+      <select id="language" onchange="changeLanguage()">
+        <option value="en">English</option>
+        <option value="hi">हिंदी</option>
+      </select>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 LocalLink | Viksit Bharat Buildathon | Ministry of Education × AIM × NITI Aayog
+  </footer>
+
+  <script>
+    function filterCards() {
+      let input = document.getElementById('searchInput').value.toLowerCase();
+      let cards = document.getElementsByClassName('card');
+      for (let i = 0; i < cards.length; i++) {
+        let name = cards[i].getAttribute('data-name').toLowerCase();
+        if (name.includes(input) || input === "") {
+          cards[i].style.display = "block";
+        } else {
+          cards[i].style.display = "none";
+        }
+      }
+    }
+
+    function changeLanguage() {
+      let lang = document.getElementById("language").value;
+      if (lang === "hi") {
+        document.querySelector("h3").textContent = "🔍 स्थानीय उत्पादकों को खोजें";
+        document.querySelector("p").textContent = "अपने जिले के आसपास के कारीगरों और किसानों को खोजें।";
+      } else {
+        document.querySelector("h3").textContent = "🔍 Find Local Producers";
+        document.querySelector("p").textContent = "Use the search below to discover nearby artisans and farmers in your district.";
+      }
+    }
+  </script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LocalLink — Digital Platform for Local Artisans and Farmers</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f6f9fc;
+      margin: 0;
+      color: #222;
+    }
+    header {
+      background: linear-gradient(90deg, #ff9933, #ffffff, #138808);
+      text-align: center;
+      padding: 25px 10px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+    header h2 {
+      margin: 8px 0;
+      font-size: 1.2rem;
+      color: #333;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      background: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      padding: 30px;
+      border-radius: 12px;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    h3 {
+      color: #138808;
+      border-left: 5px solid #ff9933;
+      padding-left: 10px;
+    }
+    p, ul {
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+    ul {
+      list-style-type: "🌾 ";
+      margin-left: 25px;
+    }
+    .search-box {
+      margin: 20px 0;
+      text-align: center;
+    }
+    .search-box input {
+      width: 60%;
+      padding: 10px;
+      border: 2px solid #138808;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .search-box button {
+      padding: 10px 20px;
+      background: #ff9933;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .search-box button:hover {
+      background: #e68a00;
+    }
+    .map {
+      background: #f1f9f1;
+      border: 2px solid #cde6cd;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    .map h4 {
+      margin-top: 0;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      padding: 15px;
+      margin: 15px 0;
+      transition: 0.3s;
+      position: relative;
+    }
+    .card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    }
+    .card h5 {
+      margin: 0;
+      color: #138808;
+    }
+    .contact-btn {
+      position: absolute;
+      right: 15px;
+      bottom: 15px;
+      background: #ff9933;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .contact-btn:hover {
+      background: #e68a00;
+    }
+    .lang-select {
+      margin-top: 20px;
+      text-align: center;
+    }
+    .lang-select select {
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    footer {
+      background: #138808;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
+
+    /* Popup Contact Form */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+    .popup-content {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+      animation: slideDown 0.4s ease;
+    }
+    @keyframes slideDown {
+      from {transform: translateY(-20px); opacity: 0;}
+      to {transform: translateY(0); opacity: 1;}
+    }
+    .popup-content h4 {
+      margin-top: 0;
+      color: #138808;
+    }
+    .popup-content input, .popup-content textarea {
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .popup-content button {
+      background: #ff9933;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .popup-content button:hover {
+      background: #e68a00;
+    }
+    .close-btn {
+      background: #ccc;
+      margin-left: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🇮🇳 LocalLink</h1>
+    <h2>Digital Platform for Local Artisans and Farmers</h2>
+    <p><strong>Theme:</strong> Vocal for Local — Viksit Bharat Buildathon 2025</p>
+  </header>
+
+  <div class="container">
+    <h3>🔍 Find Local Producers</h3>
+    <p>Use the search below to discover nearby artisans and farmers in your district.</p>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search for 'weaver', 'farmer', 'potter'..." onkeyup="filterCards()">
+      <button onclick="filterCards()">Search</button>
+    </div>
+
+    <div class="map">
+      <h4>🗺️ Nearby Listings</h4>
+
+      <div class="card" data-name="Weaver">
+        <h5>🧵 yashwanth — Handloom Weaver (wanaparthy)</h5>
+        <p>Traditional silk sarees and cotton fabrics crafted by hand.</p>
+        <button class="contact-btn" onclick="openPopup('Ramesh — Weaver')">Contact Producer</button>
+      </div>
+
+      <div class="card" data-name="Farmer">
+        <h5>🌾 Kavita — Organic Farmer (east godavari)</h5>
+        <p>Fresh organic vegetables, millets, and natural fertilizers.</p>
+        <button class="contact-btn" onclick="openPopup('Kavita — Farmer')">Contact Producer</button>
+      </div>
+
+      <div class="card" data-name="Potter">
+        <h5>🏺 thanvish — Village Potter (telangana)</h5>
+        <p>Eco-friendly clay pots and handmade kitchenware.</p>
+        <button class="contact-btn" onclick="openPopup('Manoj — Potter')">Contact Producer</button>
+      </div>
+
+      <div class="card" data-name="Honey">
+        <h5>🍯 akshaya — Beekeeper (Himachal Pradesh)</h5>
+        <p>Pure organic honey and beeswax products from local farms.</p>
+        <button class="contact-btn" onclick="openPopup('Nisha — Beekeeper')">Contact Producer</button>
+      </div>
+    </div>
+
+    <h3>💡 About LocalLink</h3>
+    <p>
+      LocalLink empowers artisans and farmers by connecting them directly with customers nearby.
+      It supports local trade, fair pricing, and helps preserve India's traditional crafts and agriculture.
+    </p>
+
+    <ul>
+      <li>Interactive map-based listing of producers</li>
+      <li>QR-code IDs for verified sellers</li>
+      <li>Multi-language support for inclusivity</li>
+      <li>Digital payments and order tracking prototype</li>
+    </ul>
+
+    <div class="lang-select">
+      <h3>🌐 Language</h3>
+      <select id="language" onchange="changeLanguage()">
+        <option value="en">English</option>
+        <option value="hi">हिंदी</option>
+      </select>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 LocalLink | Viksit Bharat Buildathon | Ministry of Education × AIM × NITI Aayog
+  </footer>
+
+  <!-- Popup Contact Form -->
+  <div class="popup" id="popupForm">
+    <div class="popup-content">
+      <h4 id="popupTitle">Contact Producer</h4>
+      <input type="text" placeholder="Your Name">
+      <input type="email" placeholder="Your Email">
+      <textarea rows="4" placeholder="Write your message here..."></textarea>
+      <button onclick="sendMessage()">Send</button>
+      <button class="close-btn" onclick="closePopup()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    function filterCards() {
+      let input = document.getElementById('searchInput').value.toLowerCase();
+      let cards = document.getElementsByClassName('card');
+      for (let i = 0; i < cards.length; i++) {
+        let name = cards[i].getAttribute('data-name').toLowerCase();
+        cards[i].style.display = name.includes(input) || input === "" ? "block" : "none";
+      }
+    }
+
+    function changeLanguage() {
+      let lang = document.getElementById("language").value;
+      if (lang === "hi") {
+        document.querySelector("h3").textContent = "🔍 स्थानीय उत्पादकों को खोजें";
+        document.querySelector("p").textContent = "अपने जिले के आसपास के कारीगरों और किसानों को खोजें।";
+      } else {
+        document.querySelector("h3").textContent = "🔍 Find Local Producers";
+        document.querySelector("p").textContent = "Use the search below to discover nearby artisans and farmers in your district.";
+      }
+    }
+
+    function openPopup(name) {
+      document.getElementById("popupTitle").textContent = "Contact: " + name;
+      document.getElementById("popupForm").style.display = "flex";
+    }
+
+    function closePopup() {
+      document.getElementById("popupForm").style.display = "none";
+    }
+
+    function sendMessage() {
+      alert("Your message has been sent successfully!");
+      closePopup();
+    }
+  </script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LocalLink App</title>
+<style>
+  body{margin:0;font-family:'Poppins',sans-serif;background:#eef3f7;}
+  .app-frame{
+    max-width:420px;margin:20px auto;background:white;border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,0.2);overflow:hidden;display:flex;flex-direction:column;
+    height:90vh;
+  }
+  header{
+    background:linear-gradient(90deg,#ff9933,#ffffff,#138808);
+    text-align:center;padding:15px 5px;
+  }
+  header h1{margin:0;font-size:1.5rem;}
+  header p{margin:5px 0;font-size:0.9rem;}
+  main{flex:1;overflow-y:auto;padding:15px;}
+  h3{color:#138808;border-left:4px solid #ff9933;padding-left:8px;margin-top:10px;}
+  .search{display:flex;gap:5px;margin:10px 0;}
+  input{flex:1;padding:8px;border:2px solid #138808;border-radius:8px;}
+  button{background:#ff9933;border:none;color:white;padding:8px 15px;border-radius:8px;cursor:pointer;}
+  .card{background:#f9fff9;border:1px solid #d2eed2;border-radius:10px;padding:10px;margin:10px 0;position:relative;}
+  .card h4{margin:0;color:#138808;}
+  .contact{position:absolute;right:10px;bottom:10px;font-size:0.8rem;}
+  /* bottom nav */
+  nav{display:flex;justify-content:space-around;background:#fff;border-top:1px solid #ccc;padding:8px 0;}
+  nav button{background:none;border:none;color:#138808;font-size:0.9rem;}
+  nav button.active{color:#ff9933;font-weight:600;}
+  /* popup */
+  .popup{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);
+    justify-content:center;align-items:center;}
+  .popup-content{background:white;padding:20px;border-radius:10px;width:90%;max-width:360px;}
+  .popup-content input,.popup-content textarea{width:100%;margin:5px 0;padding:8px;border:1px solid #ccc;border-radius:6px;}
+  .popup-content button{margin-top:10px;background:#ff9933;color:white;border:none;padding:8px 12px;border-radius:6px;}
+  .hidden{display:none;}
+</style>
+</head>
+<body>
+<div class="app-frame">
+  <header>
+    <h1>🇮🇳 LocalLink</h1>
+    <p>Vocal for Local — Buildathon 2025</p>
+  </header>
+
+  <main id="homeTab">
+    <h3>Find Local Producers</h3>
+    <div class="search">
+      <input id="searchInput" type="text" placeholder="Search artisan, farmer..." onkeyup="filterCards()">
+      <button onclick="filterCards()">🔍</button>
+    </div>
+
+    <div class="card" data-name="weaver">
+      <h4>🧵 sharan — Weaver</h4>
+      <p>Varanasi • Silk sarees & cotton fabric</p>
+      <button class="contact" onclick="openPopup('Ramesh — Weaver')">Contact</button>
+    </div>
+    <div class="card" data-name="farmer">
+      <h4>🌾 hemanth — Farmer</h4>
+      <p>Maharashtra • Organic vegetables & millets</p>
+      <button class="contact" onclick="openPopup('Kavita — Farmer')">Contact</button>
+    </div>
+    <div class="card" data-name="potter">
+      <h4>🏺 saiteja — Potter</h4>
+      <p>Rajasthan • Eco-friendly clay pots</p>
+      <button class="contact" onclick="openPopup('Manoj — Potter')">Contact</button>
+    </div>
+  </main>
+
+  <main id="aboutTab" class="hidden">
+    <h3>About LocalLink</h3>
+    <p>LocalLink connects artisans and farmers directly with customers to boost local trade and preserve traditional crafts.</p>
+    <ul>
+      <li>Interactive local listings</li>
+      <li>Language & QR support</li>
+      <li>Prototype digital payments</li>
+    </ul>
+  </main>
+
+  <main id="teamTab" class="hidden">
+    <h3>Our Team</h3>
+    <p>Students (Grades 6-12):</p>
+    <ul>
+      <li>Tech Lead — builds the prototype</li>
+      <li>Design Lead — interface & branding</li>
+      <li>Community Lead — connects artisans</li>
+    </ul>
+  </main>
+
+  <nav>
+    <button class="active" onclick="switchTab('homeTab', this)">🏠 Home</button>
+    <button onclick="switchTab('aboutTab', this)">ℹ️ About</button>
+    <button onclick="switchTab('teamTab', this)">👥 Team</button>
+  </nav>
+</div>
+
+<!-- Popup -->
+<div class="popup" id="popupForm">
+  <div class="popup-content">
+    <h4 id="popupTitle">Contact Producer</h4>
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Your Email">
+    <textarea rows="3" placeholder="Your message..."></textarea>
+    <button onclick="sendMessage()">Send</button>
+    <button style="background:#ccc" onclick="closePopup()">Close</button>
+  </div>
+</div>
+
+<script>
+function filterCards(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  document.querySelectorAll('.card').forEach(c=>{
+    c.style.display=c.dataset.name.includes(q)||!q?'block':'none';
+  });
+}
+function openPopup(name){
+  document.getElementById('popupTitle').textContent='Contact: '+name;
+  document.getElementById('popupForm').style.display='flex';
+}
+function closePopup(){document.getElementById('popupForm').style.display='none';}
+function sendMessage(){alert('Message sent!');closePopup();}
+function switchTab(id,btn){
+  document.querySelectorAll('main').forEach(m=>m.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+<a href="file:///C:/Users/jnvva_b6b3awq/Desktop/locallink.html">Vocal Kart</a>
+<a href="file:///C:/Users/jnvva_b6b3awq/Desktop/locallink.html" target="_blank">Vocal Kart</a>
+<a href="locallink.html" target="_blank">Vocal Kart</a>
+<a href="locallink.html" target="_blank" rel="noopener noreferrer" title="Open Vocal Kart page">Vocal Kart</a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocal Kart Linked Page</title>
+</head>
+<body>
+    <h1>This is the linked page for Vocal Kart</h1>
+    <p>Everything is portable and works on any system as long as these files are kept together.</p>
+    <a href="index.html" target="_blank" rel="noopener noreferrer" title="Back to main page">Back to Main Page</a>
+VocalKartProject/
+│
+├─ index.html
+├─ locallink.html
+└─ style.css
+/* style.css */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+header {
+    background-color: #4CAF50;
+    color: white;
+    padding: 20px 0;
+    font-size: 2em;
+}
+
+nav {
+    margin: 20px 0;
+}
+
+a {
+    display: inline-block;
+    margin: 10px;
+    padding: 10px 20px;
+    color: white;
+    background-color: #2196F3;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+a:hover {
+    background-color: #0b7dda;
+}
+
+main {
+    padding: 20px;
+}
+
+footer {
+    background-color: #ddd;
+    padding: 10px 0;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocal Kart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>Vocal Kart</header>
+    <nav>
+        <a href="locallink.html" target="_blank" rel="noopener noreferrer" title="Open Vocal Kart linked page">Open Linked Page</a>
+    </nav>
+    <main>
+        <h1>Welcome to Vocal Kart</h1>
+        <p>This mini-website is portable and works on any system.</p>
+    </main>
+    <footer>© 2025 Vocal Kart</footer>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LocalLink — Digital Platform for Local Artisans and Farmers</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f7f9fc;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(90deg, #ff9933, #ffffff, #138808);
+      color: #111;
+      text-align: center;
+      padding: 20px 10px;
+    }
+    header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 5px;
+    }
+    header h2 {
+      font-size: 1.2rem;
+      color: #444;
+    }
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      padding: 30px;
+      border-radius: 10px;
+    }
+    h3 {
+      color: #138808;
+      border-left: 5px solid #ff9933;
+      padding-left: 10px;
+    }
+    p {
+      line-height: 1.6;
+      font-size: 1.05rem;
+    }
+    ul {
+      list-style-type: "🌾 ";
+      margin-left: 20px;
+      font-size: 1.05rem;
+    }
+    .impact, .team {
+      background: #f1f9f1;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+    footer {
+      text-align: center;
+      background: #138808;
+      color: white;
+      padding: 10px;
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
+    .flag {
+      font-size: 1.5rem;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #ff9933;
+      color: white;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .btn:hover {
+      background: #e68422;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🇮🇳 LocalLink</h1>
+    <h2>Digital Platform for Local Artisans and Farmers</h2>
+    <p><strong>Theme:</strong> Vocal for Local — Viksit Bharat Buildathon 2025</p>
+  </header>
+
+  <div class="container">
+    <h3>🔍 Problem in Society</h3>
+    <p>
+      Many talented artisans, farmers, and small-scale producers in India face challenges in
+      reaching customers and getting fair prices for their goods. Middlemen often take a large share of
+      the profit, and traditional crafts risk fading away due to lack of visibility and digital presence.
+    </p>
+  <div class="container">
+    <h3>🔍 Problem in Society</h3>
+    <p>
+      Many talented artisans, farmers, and small-scale producers in India face challenges in
+      reaching customers and getting fair prices for their goods. Middlemen often take a large share of
+      the profit, and traditional crafts risk fading away due to lack of visibility and digital presence.
+    </p>
+
+    <h3>💡 Our Solution — Vocal Kart</h3>
+    <p>
+      Vocal Kart provides a digital platform where local artisans and farmers can directly connect with customers, showcase their products, and receive fair compensation for their hard work.
+    </p>
+
+    <h3>🌱 Impact</h3>
+    <div class="impact">
+      <ul>
+        <li>Empowers small-scale producers and artisans</li>
+        <li>Preserves traditional crafts</li>
+        <li>Encourages sustainable and local consumption</li>
+        <li>Reduces dependency on middlemen</li>
+      </ul>
+    </div>
+
+    <h3>👥 Meet the Team</h3>
+    <div class="team">
+      <p>Our dedicated team works tirelessly to create opportunities for local producers and make Vocal Kart a success.</p>
+    </div>
+
+    <a href="locallink.html" class="btn" target="_blank" rel="noopener noreferrer">Visit Vocal Kart</a>
+  </div>
+
+  <footer>
+    © 2025 Vocal Kart — Supporting Local Artisans and Farmers
+  </footer>VocalKartProject/
+│
+├─ index.html
+├─ style.css
+└─ images/
+     ├─ member1.jpg
+     ├─ member2.jpg
+     ├─ member3.jpg
+     ├─ artisan1.jpg
+     └─ artisan2.jpg
+/* General Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f7f9fc;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: linear-gradient(90deg, #ff9933, #ffffff, #138808);
+    color: #111;
+    text-align: center;
+    padding: 25px 10px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+}
+
+header h2 {
+    font-size: 1.2rem;
+    color: #444;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    background: #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    padding: 30px;
+    border-radius: 10px;
+}
+
+h3 {
+    color: #138808;
+    border-left: 5px solid #ff9933;
+    padding-left: 10px;
+}
+
+p {
+    line-height: 1.6;
+    font-size: 1.05rem;
+}
+
+ul {
+    list-style-type: "🌾 ";
+    margin-left: 20px;
+    font-size: 1.05rem;
+}
+
+/* Button */
+.btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #ff9933;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn:hover {
+    background: #e68422;
+}
+
+/* Team Section */
+.team, .artisans {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.member, .artisan {
+    background: #f1f9f1;
+    padding: 15px;
+    border-radius: 10px;
+    width: 250px;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+.member-photo, .artisan img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+footer {
+    text-align: center;
+    background: #138808;
+    color: white;
+    padding: 15px;
+    font-size: 0.9rem;
+    margin-top: 40px;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vocal Kart — Digital Platform for Local Artisans and Farmers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>🇮🇳 Vocal Kart</h1>
+    <h2>Digital Platform for Local Artisans and Farmers</h2>
+    <p><strong>Theme:</strong> Vocal for Local — Viksit Bharat Buildathon 2025</p>
+  </header>
+
+  <div class="container">
+    <h3>🔍 Problem in Society</h3>
+    <p>
+      Many talented artisans, farmers, and small-scale producers in India face challenges in
+      reaching customers and getting fair prices for their goods. Middlemen often take a large share of
+      the profit, and traditional crafts risk fading away due to lack of visibility and digital presence.
+    </p>
+
+    <h3>💡 Our Solution — Vocal Kart</h3>
+    <p>
+      Vocal Kart provides a digital platform where local artisans and farmers can directly connect with customers, showcase their products, and receive fair compensation for their hard work.
+    </p>
+
+    <h3>🌱 Impact</h3>
+    <ul>
+      <li>Empowers small-scale producers and artisans</li>
+      <li>Preserves traditional crafts</li>
+      <li>Encourages sustainable and local consumption</li>
+      <li>Reduces dependency on middlemen</li>
+    </ul>
+
+    <h3>👥 Meet Our Team</h3>
+    <div class="team">
+      <div class="member">
+        <img src="images/member1.jpg" alt="Member 1" class="member-photo">
+        <h4>K.DINESH</h4>
+        <p>Founder & CEO — Passionate about empowering local artisans.</p>
+      </div>
+      <div class="member">
+        <img src="images/member2.jpg" alt="Member 2" class="member-photo">
+        <h4>SRI VARDHAN AND RITHWIK</h4>
+        <p>Marketing Lead — Connecting farmers with digital audiences.</p>
+      </div>
+      <div class="member">
+        <img src="images/member3.jpg" alt="Member 3" class="member-photo">
+        <h4>PRATHAP AND AKSHAYA</h4>
+        <p>Technical Head — Building the platform for a seamless user experience.</p>
+      </div>
+    </div>
+
+    <h3>🛍️ Featured Artisans & Farmers</h3>
+    <div class="artisans">
+      <div class="artisan">
+        <img src="images/artisan1.jpg" alt="Artisan 1">
+        <h4>Shivani Devi</h4>
+        <p>Handmade pottery from Rajasthan</p>
+      </div>
+      <div class="artisan">
+        <img src="images/artisan2.jpg" alt="Artisan 2">
+        <h4>Ramesh Singh</h4>
+        <p>Organic vegetables from Punjab</p>
+      </div>
+    </div>
+
+    <a href="#" class="btn">Visit Vocal Kart</a>
+  </div>
+
+  <footer>
+    © 2025 Vocal Kart — Supporting Local Artisans and Farmers
+  </footer><meta name="description" content="Vocal Kart — Digital platform for local artisans and farmers.">
+<meta name="keywords" content="Vocal Kart, local artisans, farmers, handmade, organic, India">git clone https://github.com/yourusername/vocalkart.git
+cd vocalkart
+# Copy your files into this folder
+git add .
+git commit -m "Initial website upload"
+git push origin main
+<nav>
+  <a href="#problem">Problem</a>
+  <a href="#solution">Solution</a>
+  <a href="#impact">Impact</a>
+  <a href="#team">Team</a>
+  <a href="#artisans">Artisans</a>
+</nav>
+@media (max-width: 768px) {
+  .team, .artisans {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .container {
+    padding: 20px;
+    margin: 20px;
+  }
+}
+<meta name="description" content="Vocal Kart — Digital platform for local artisans and farmers. Buy handmade and organic products from India.">
+<meta name="keywords" content="Vocal Kart, local artisans, farmers, handmade, organic, India">
+<meta name="author" content="Vocal Kart Team">
+<h3>📞 Contact Us</h3>
+<p>Email: contact@vocalkart.com</p>
+<p>Instagram: <a href="https://instagram.com/vocalkart" target="_blank">@vocalkart</a></p>
+<link rel="icon" href="images/favicon.ico" type="image/x-icon">
+<!-- Featured Artisans -->
+<div class="featured-artisans">
+    <h2>Featured Artisans</h2>
+    <div class="artisan-carousel" id="artisanCarousel"></div>
+</div>
+.featured-artisans {
+    padding: 1rem;
+    background: #fff7e6;
+    border-bottom: 1px solid #ccc;
+}
+
+.featured-artisans h2 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+
+.artisan-carousel {
+    display: flex;
+    overflow-x: auto;
+    gap: 1rem;
+    padding-bottom: 0.5rem;
+}
+
+.artisan-card {
+    min-width: 150px;
+    flex-shrink: 0;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    text-align: center;
+    background: white;
+    padding: 0.5rem;
+}
+
+.artisan-card img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 0.5rem;
+}
+
+.artisan-card h4 {
+    margin: 0.3rem 0;
+    font-size: 1rem;
+}
+
+.artisan-card p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #555;
+}
+
+.artisan-card button {
+    margin-top: 0.5rem;
+    padding: 0.3rem 0.5rem;
+    background: #ff6f3c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.artisan-card button:hover { opacity: 0.9; }
+// Featured Artisans Data
+const artisans = [
+    { name: "Anita", specialty: "Clay Crafts", image: "images/artisan-anita.jpg", email: "anita@vocalforlocal.com" },
+    { name: "Ramesh", specialty: "Woodwork & Baskets", image: "images/artisan-ramesh.jpg", email: "ramesh@vocalforlocal.com" },
+    { name: "Priya", specialty: "Jewelry & Accessories", image: "images/artisan-priya.jpg", email: "priya@vocalforlocal.com" }
+];
+
+// Render Featured Artisans Carousel
+function renderArtisans() {
+    const container = document.getElementById('artisanCarousel');
+    artisans.forEach(artisan => {
+        const div = document.createElement('div');
+        div.className = 'artisan-card';
+        div.innerHTML = `
+            <img src="${artisan.image}" alt="${artisan.name}">
+            <h4>${artisan.name}</h4>
+            <p>${artisan.specialty}</p>
+            <button onclick="contactArtisan('${artisan.name}','Sample Product',0)">Contact</button>
+        `;
+        container.appendChild(div);
+    });
+}
+
+renderArtisans();
+const carousel = document.getElementById('artisanCarousel');
+let scrollAmount = 0;
+
+// Arrow scroll
+function scrollCarousel(direction) {
+    const cardWidth = carousel.querySelector('.artisan-card').offsetWidth + 16; // card width + gap
+    carousel.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
+}
+
+// Auto-slide every 3 seconds
+setInterval(() => {
+    if(carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth) {
+        carousel.scrollTo({ left: 0, behavior: 'smooth' }); // loop back to start
+    } else {
+        carousel.scrollBy({ left: carousel.querySelector('.artisan-card').offsetWidth + 16, behavior: 'smooth' });
+    }
+}, 3000);
+.carousel-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.carousel-arrow.left { left: 0; }
+.carousel-arrow.right { right: 0; }
+
+.carousel-arrow:hover { background: rgba(0,0,0,0.8); }
+
+.artisan-carousel {
+    display: flex;
+    overflow-x: auto;
+    gap: 1rem;
+    scroll-behavior: smooth;
+    padding: 0.5rem 1rem;
+    margin: 0 40px; /* space for arrows */
+}
+<!-- Featured Artisans -->
+<div class="featured-artisans">
+    <h2>Featured Artisans</h2>
+    <div class="carousel-container">
+        <button class="carousel-arrow left" onclick="scrollCarousel(-1)">&#10094;</button>
+        <div class="artisan-carousel" id="artisanCarousel"></div>
+        <button class="carousel-arrow right" onclick="scrollCarousel(1)">&#10095;</button>
+    </div>
+</div>
+.artisan-card {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.artisan-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+/* Hidden View Products Button */
+.artisan-card button.view-products {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: none;
+    background: #ff6f3c;
+    color: white;
+    padding: 0.4rem 0.8rem;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+}
+
+.artisan-card:hover button.view-products {
+    display: block;
+}
+function renderArtisans() {
+    const container = document.getElementById('artisanCarousel');
+    artisans.forEach(artisan => {
+        const div = document.createElement('div');
+        div.className = 'artisan-card';
+        div.innerHTML = `
+            <img src="${artisan.image}" alt="${artisan.name}">
+            <h4>${artisan.name}</h4>
+            <p>${artisan.specialty}</p>
+            <button class="view-products" onclick="filterByArtisan('${artisan.name}')">View Products</button>
+        `;
+        container.appendChild(div);
+    });
+}
+function filterByArtisan(artisanName) {
+    document.getElementById('searchInput').value = artisanName;
+    document.getElementById('categorySelect').value = "";
+    filterProducts();
+    window.scrollTo({ top: document.getElementById('products').offsetTop - 20, behavior: 'smooth' });
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocal for Local Marketplace</title>
+<style>
+    body { font-family: Arial, sans-serif; margin:0; background:#f5f5f5; }
+    header { background:#ff6f3c; color:white; padding:1rem; text-align:center; }
+    .container { display:flex; padding:1rem; gap:1rem; flex-wrap:wrap; }
+    .sidebar { flex:1 1 200px; background:white; padding:1rem; border-radius:10px; height:max-content; }
+    .content { flex:3 1 600px; }
+    .product-card { background:white; padding:1rem; margin-bottom:1rem; border-radius:10px; display:flex; align-items:center; gap:1rem; }
+    .product-card img { width:100px; height:100px; object-fit:cover; border-radius:10px; }
+    .product-card button { background:#ff6f3c; color:white; border:none; padding:0.5rem 1rem; border-radius:5px; cursor:pointer; }
+    .product-card button:hover { opacity:0.9; }
+
+    /* Cart Modal */
+    #orderModal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); justify-content:center; align-items:center; }
+    #orderModal .modal-content { background:white; padding:1rem; border-radius:10px; width:90%; max-width:500px; }
+    .cart-item { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem; }
+    .cart-item img { width:50px; height:50px; object-fit:cover; border-radius:5px; }
+    .cart-item button { background:#ff6f3c; color:white; border:none; padding:0.2rem 0.5rem; border-radius:5px; cursor:pointer; }
+    .cart-item button:hover { opacity:0.9; }
+
+    /* Featured Artisans */
+    .featured-artisans { padding:1rem; background:#fff7e6; border-bottom:1px solid #ccc; }
+    .featured-artisans h2 { margin-top:0; margin-bottom:0.5rem; }
+    .carousel-container { position:relative; display:flex; align-items:center; }
+    .carousel-arrow { position:absolute; top:50%; transform:translateY(-50%); background:rgba(0,0,0,0.5); color:white; border:none; border-radius:50%; width:30px; height:30px; cursor:pointer; z-index:10; }
+    .carousel-arrow.left { left:0; }
+    .carousel-arrow.right { right:0; }
+    .carousel-arrow:hover { background:rgba(0,0,0,0.8); }
+    .artisan-carousel { display:flex; overflow-x:auto; gap:1rem; scroll-behavior:smooth; padding:0.5rem 1rem; margin:0 40px; }
+    .artisan-card { min-width:150px; flex-shrink:0; border:1px solid #ccc; border-radius:10px; text-align:center; background:white; padding:0.5rem; position:relative; overflow:hidden; transition:transform 0.3s, box-shadow 0.3s; }
+    .artisan-card img { width:100px; height:100px; border-radius:50%; object-fit:cover; margin-bottom:0.5rem; }
+    .artisan-card h4 { margin:0.3rem 0; font-size:1rem; }
+    .artisan-card p { margin:0; font-size:0.85rem; color:#555; }
+    .artisan-card button { margin-top:0.5rem; padding:0.3rem 0.5rem; background:#ff6f3c; color:white; border:none; border-radius:5px; cursor:pointer; display:none; position:absolute; bottom:10px; left:50%; transform:translateX(-50%); }
+    .artisan-card:hover { transform:translateY(-5px); box-shadow:0 8px 15px rgba(0,0,0,0.2); }
+    .artisan-card:hover button { display:block; }
+
+    /* Search/Filter */
+    select, input[type="text"] { width:100%; padding:0.5rem; margin-bottom:0.5rem; border-radius:5px; border:1px solid #ccc; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Vocal for Local Marketplace</h1>
+</header>
+
+<!-- Featured Artisans -->
+<div class="featured-artisans">
+    <h2>Featured Artisans</h2>
+    <div class="carousel-container">
+        <button class="carousel-arrow left" onclick="scrollCarousel(-1)">&#10094;</button>
+        <div class="artisan-carousel" id="artisanCarousel"></div>
+        <button class="carousel-arrow right" onclick="scrollCarousel(1)">&#10095;</button>
+    </div>
+</div>
+
+<div class="container">
+    <div class="sidebar">
+        <input type="text" id="searchInput" placeholder="Search Products" oninput="filterProducts()">
+        <select id="categorySelect" onchange="filterProducts()">
+            <option value="">All Categories</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Decor">Decor</option>
+            <option value="Accessories">Accessories</option>
+        </select>
+        <select id="sortSelect" onchange="sortProducts()">
+            <option value="">Sort By</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="name-asc">Name: A → Z</option>
+        </select>
+    </div>
+    <div class="content" id="products"></div>
+</div>
+
+<!-- Cart Modal -->
+<div id="orderModal">
+    <div class="modal-content">
+        <h3>Your Cart</h3>
+        <div id="modalItems"></div>
+        <h4 id="modalTotal">Total: $0.00</h4>
+        <button onclick="confirmCheckout()">Confirm Order</button>
+        <button onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<script>
+let products = [
+    {title:"Handmade Scarf", category:"Clothing", price:20, image:"images/scarf.jpg", artisan:"Anita"},
+    {title:"Wooden Bowl", category:"Decor", price:15, image:"images/bowl.jpg", artisan:"Ramesh"},
+    {title:"Beaded Necklace", category:"Accessories", price:30, image:"images/necklace.jpg", artisan:"Priya"},
+    {title:"Clay Pot", category:"Decor", price:25, image:"images/claypot.jpg", artisan:"Anita"},
+    {title:"Leather Wallet", category:"Accessories", price:35, image:"images/wallet.jpg", artisan:"Ramesh"}
+];
+
+let cart = [];
+let filteredProducts = [...products];
+
+// Render Products
+function renderProducts() {
+    const container = document.getElementById('products');
+    container.innerHTML = '';
+    filteredProducts.forEach((p,index)=>{
+        const div=document.createElement('div');
+        div.className='product-card';
+        div.innerHTML=`
+            <img src="${p.image}" alt="${p.title}">
+            <div>
+                <h4>${p.title}</h4>
+                <p>${p.category} - $${p.price.toFixed(2)}</p>
+                <p>Artisan: ${p.artisan}</p>
+                <button onclick="addToCart(${index})">Add to Cart</button>
+            </div>
+        `;
+        container.appendChild(div);
+    });
+}
+renderProducts();
+
+// Filter Products
+function filterProducts() {
+    const search=document.getElementById('searchInput').value.toLowerCase();
+    const category=document.getElementById('categorySelect').value;
+    filteredProducts = products.filter(p=>{
+        return (p.title.toLowerCase().includes(search) || p.artisan.toLowerCase().includes(search)) &&
+               (category==="" || p.category===category);
+    });
+    sortProducts();
+}
+
+// Sort Products
+function sortProducts() {
+    const sort=document.getElementById('sortSelect').value;
+    filteredProducts.sort((a,b)=>{
+        if(sort==="price-asc") return a.price-b.price;
+        if(sort==="price-desc") return b.price-a.price;
+        if(sort==="name-asc") return a.title.localeCompare(b.title);
+        return 0;
+    });
+    renderProducts();
+}
+
+// Add to Cart
+function addToCart(index){
+    const prod=filteredProducts[index];
+    let found=cart.find(c=>c.title===prod.title);
+    if(found) found.qty++;
+    else cart.push({...prod, qty:1});
+    renderCart();
+}
+
+// Render Cart
+function renderCart(){
+    const modalItems=document.getElementById('modalItems');
+    modalItems.innerHTML='';
+    cart.forEach((item,index)=>{
+        const div=document.createElement('div');
+        div.className='cart-item';
+        div.innerHTML=`
+            <div style="display:flex;align-items:center;gap:10px;">
+                <img src="${item.image}" alt="${item.title}">
+                <span>${item.title} ($<span id="lineTotal${index}">${(item.price*item.qty).toFixed(2)}</span>)</span>
+            </div>
+            <div>
+                <button onclick="updateQty(${index},-1)">-</button>
+                <span id="qty${index}">${item.qty}</span>
+                <button onclick="updateQty(${index},1)">+</button>
+                <button onclick="removeFromModal(${index})">x</button>
+            </div>
+        `;
+        modalItems.appendChild(div);
+    });
+    updateModalTotal();
+}
+
+// Cart Modal Functions
+function openModal(){ document.getElementById('orderModal').style.display='flex'; }
+function closeModal(){ document.getElementById('orderModal').style.display='none'; }
+function updateQty(index,change){
+    cart[index].qty+=change;
+    if(cart[index].qty<=0){ cart.splice(index,1); renderCart(); return; }
+    document.getElementById(`qty${index}`).innerText=cart[index].qty;
+    document.getElementById(`lineTotal${index}`).innerText=(cart[index].qty*cart[index].price).toFixed(2);
+    updateModalTotal();
+}
+function removeFromModal(index){ cart.splice(index,1); renderCart(); }
+function updateModalTotal(){
+    const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+    document.getElementById('modalTotal').innerText=`Total: $${total.toFixed(2)}`;
+}
+
+// Confirm Checkout
+function confirmCheckout(){
+    if(cart.length===0){ alert("Cart empty!"); closeModal(); return; }
+    const artisanOrders={};
+    cart.forEach(item=>{
+        if(!artisanOrders[item.artisan]) artisanOrders[item.artisan]=[];
+        artisanOrders[item.artisan].push(item);
+    });
+    for(const artisan in artisanOrders){
+        let body=`Hello ${artisan},\n\nI would like to order:\n`;
+        artisanOrders[artisan].forEach(item=>{
+            body+=`${item.title} x${item.qty} = $${(item.price*item.qty).toFixed(2)}\n`;
+        });
+        body+=`\nThank you!`;
+        const artisanEmailMap = { "dhanu":"anita@vocalforlocal.com", "m sai":"ramesh@vocalforlocal.com", "v sai":"priya@vocalforlocal.com" };
+        const email = artisanEmailMap[artisan]||"contact@vocalforlocal.com";
+        window.open(`mailto:${email}?subject=${encodeURIComponent('Order from Vocal for Local')}&body=${encodeURIComponent(body)}`);
+    }
+    cart=[];
+    renderCart();
+    closeModal();
+}
+
+// Featured Artisans
+const artisans = [
+    { name: "sharath", specialty: "Clay Crafts", image: "images/artisan-anita.jpg" },
+    { name: "rahul", specialty: "Woodwork & Baskets", image: "images/artisan-ramesh.jpg" },
+    { name: "bhaveen", specialty: "Jewelry & Accessories", image: "images/artisan-priya.jpg" }
+];
+
+function renderArtisans(){
+    const container = document.getElementById('artisanCarousel');
+    artisans.forEach(a=>{
+        const div=document.createElement('div');
+        div.className='artisan-card';
+        div.innerHTML=`
+            <img src="${a.image}" alt="${a.name}">
+            <h4>${a.name}</h4>
+            <p>${a.specialty}</p>
+            <button class="view-products" onclick="filterByArtisan('${a.name}')">View Products</button>
+        `;
+        container.appendChild(div);
+    });
+}
+renderArtisans();
+
+// Carousel Scroll
+const carousel=document.getElementById('artisanCarousel');
+function scrollCarousel(direction){
+    const cardWidth = carousel.querySelector('.artisan-card').offsetWidth + 16;
+    carousel.scrollBy({ left:direction*cardWidth, behavior:'smooth' });
+}
+// Auto Slide
+setInterval(()=>{
+    if(carousel.scrollLeft+carousel.clientWidth>=carousel.scrollWidth){
+        carousel.scrollTo({ left:0, behavior:'smooth' });
+    } else {
+        carousel.scrollBy({ left:carousel.querySelector('.artisan-card').offsetWidth + 16, behavior:'smooth' });
+    }
+},3000);
+
+// Filter by Artisan
+function filterByArtisan(name){
+    document.getElementById('searchInput').value=name;
+    document.getElementById('categorySelect').value="";
+    filterProducts();
+    window.scrollTo({ top: document.getElementById('products').offsetTop-20, behavior:'smooth' });
+}
+</script>
+/* Responsive Layout */
+@media (max-width: 768px) {
+    .container { flex-direction: column; }
+    .sidebar { width: 100%; order: 1; margin-bottom: 1rem; }
+    .content { width: 100%; order: 2; }
+    .artisan-card { min-width:120px; }
+    .artisan-card img { width:80px; height:80px; }
+    .carousel-arrow { width:25px; height:25px; font-size:18px; }
+}
+@media (max-width: 480px) {
+    .product-card { flex-direction: column; align-items:flex-start; }
+    .product-card img { width:100%; height:auto; }
+    .artisan-card { min-width:100px; padding:0.3rem; }
+    .artisan-card h4 { font-size:0.9rem; }
+    .artisan-card p { font-size:0.75rem; }
+    .artisan-card button { padding:0.2rem 0.4rem; font-size:0.75rem; }
+}
+// Touch Swipe Support for Carousel
+let startX = 0;
+let isDragging = false;
+
+carousel.addEventListener('touchstart', (e) => {
+    startX = e.touches[0].clientX;
+    isDragging = true;
+});
+
+carousel.addEventListener('touchmove', (e) => {
+    if(!isDragging) return;
+    const touchX = e.touches[0].clientX;
+    const diff = startX - touchX;
+    carousel.scrollLeft += diff;
+    startX = touchX;
+});
+
+carousel.addEventListener('touchend', () => {
+    isDragging = false;
+});
+.artisan-carousel {
+    display: flex;
+    overflow-x: auto;
+    gap: 1rem;
+    scroll-behavior: smooth;
+    padding: 0.5rem 1rem;
+    margin: 0 40px;
+    scroll-snap-type: x mandatory; /* Enable snapping */
+}
+
+.artisan-card {
+    min-width: 150px;
+    flex-shrink: 0;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    text-align: center;
+    background: white;
+    padding: 0.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    scroll-snap-align: center; /* Snap to center of carousel */
+}
+.product-card {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.5s forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+file:///C:/Users/jnvva_b6b3awq/Desktop/vocal%20kart.html
+
+</body>
+</html>
+
+
+
+
+
+
